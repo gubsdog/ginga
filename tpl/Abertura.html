@@ -1,0 +1,37 @@
+<style>
+body{margin:0}
+@keyframes gg-gangorra{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes gg-surge{0%{opacity:0;scale:.6}8%,100%{opacity:1;scale:1}}
+@keyframes gg-cai{0%{transform:translateY(-32px);opacity:0}7%,100%{transform:none;opacity:1}}
+@keyframes gg-pop{0%,7%{scale:0}12%,100%{scale:1}}
+@keyframes gg-letra{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes gg-ponto{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes gg-carrega{0%,20%{transform:scaleX(0)}48%,100%{transform:scaleX(1)}}
+@keyframes gg-entra{0%,12%{opacity:0;transform:translateY(8px)}20%,48%{opacity:1;transform:none}54%,100%{opacity:0;transform:none}}
+@keyframes gg-zoom{0%,52%{transform:none;opacity:1}64%,100%{transform:scale(14);opacity:0}}
+@keyframes gg-some{0%,50%{opacity:1}56%,100%{opacity:0}}
+@keyframes gg-onda{0%,54%{transform:scale(0);opacity:1}68%{transform:scale(50);opacity:1}80%,100%{transform:scale(50);opacity:0}}
+@keyframes gg-onb{0%,70%{opacity:0;transform:scale(1.04)}80%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.gg-zoom{animation:gg-zoom 7s cubic-bezier(.7,0,.9,.4) infinite}
+.gg-carga{animation:gg-some 7s ease-out infinite}
+.gg-onda{animation:gg-onda 7s cubic-bezier(.6,0,.4,1) infinite}
+.gg-onb{animation:gg-onb 7s ease-out infinite}
+.gg-palavra{animation:gg-surge 7s cubic-bezier(.2,1.4,.4,1) infinite,gg-gangorra 1.6s 1.4s ease-in-out infinite;transform-origin:50% 80%}
+.gg-l{animation:gg-cai 7s cubic-bezier(.3,1.5,.5,1) infinite,gg-letra 1.6s 1.4s ease-in-out infinite}
+.gg-palavra>span:nth-child(2) .gg-l{animation-delay:.06s,1.52s}.gg-palavra>span:nth-child(3) .gg-l{animation-delay:.12s,1.64s}.gg-palavra>span:nth-child(4) .gg-l{animation-delay:.18s,1.76s}.gg-palavra>span:nth-child(5) .gg-l{animation-delay:.24s,1.88s}
+.gg-ponto{animation:gg-pop 7s cubic-bezier(.3,1.8,.5,1) infinite,gg-ponto 1.6s 1.4s ease-in-out infinite;transform-origin:50% 70%}
+.gg-barra{animation:gg-carrega 7s cubic-bezier(.6,0,.3,1) infinite;transform-origin:0 50%}
+.gg-slogan{animation:gg-entra 7s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.gg-palavra,.gg-l,.gg-ponto,.gg-barra,.gg-slogan,.gg-zoom,.gg-carga,.gg-onda,.gg-onb{animation:none}}
+
+/* área mínima de toque: 24 px */
+button,a,input,select,[role="radio"],[role="switch"],[role="checkbox"],[role="button"],[role="tab"]{min-width:24px;min-height:24px}
+</style><div style="width: 100%; height: max(100dvh, 844px); box-sizing: border-box; overflow: hidden; background: radial-gradient(90% 55% at 50% 45%, #1f2a15 0%, #101010 70%); color: #F5F5F7; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 32px 56px; position: relative">
+<div class="gg-zoom" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+<div class="gg-palavra" role="img" aria-label="ginga" style="font: 900 76px/1 Archivo, Inter, sans-serif; letter-spacing: -0.04em; white-space: nowrap"><span style="display: inline-block; transform: translateY(0.05em) rotate(-5deg)"><span class="gg-l" style="display: inline-block">g</span></span><span style="display: inline-block; transform: translateY(-0.067em) rotate(4deg)"><span class="gg-l" style="display: inline-block">i</span></span><span style="display: inline-block; transform: translateY(0.033em) rotate(-3deg)"><span class="gg-l" style="display: inline-block">n</span></span><span style="display: inline-block; transform: translateY(-0.05em) rotate(5deg)"><span class="gg-l" style="display: inline-block">g</span></span><span style="display: inline-block; transform: translateY(0.042em) rotate(-4deg)"><span class="gg-l" style="display: inline-block">a</span></span><span class="gg-ponto" style="display: inline-block; color: #D4FA85">.</span></div>
+<span class="gg-slogan" style="color: #A0A0A5; font-size: 16px; font-weight: 600; letter-spacing: 0.02em">movimente-se todo dia</span>
+</div>
+<div class="gg-carga" role="progressbar" aria-label="Carregando" style="width: 120px; height: 4px; border-radius: 4px; background: #2a2a2a; overflow: hidden"><div class="gg-barra" style="width: 100%; height: 100%; border-radius: 4px; background: #D4FA85"></div></div>
+
+<div class="gg-onda" aria-hidden="true" style="position: absolute; left: 50%; top: 45%; z-index: 2; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #D4FA85; transform: scale(0)"></div>
+</div>

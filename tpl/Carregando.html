@@ -1,0 +1,32 @@
+<style>
+body{margin:0}
+@keyframes gg-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes gg-bob{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.gg-pulse{animation:gg-pulse 1.6s ease-in-out infinite}
+.gg-bob{animation:gg-bob 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.gg-pulse,.gg-bob{animation:none}}
+.lg-pop{animation:lg-pop 1.8s ease-in-out infinite}
+@keyframes lg-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.lg-rise{animation:lg-rise 2.4s cubic-bezier(.2,1.2,.4,1) infinite}
+@keyframes lg-rise{0%{transform:translateY(24px);opacity:0}30%,100%{transform:none;opacity:1}}
+.lg-shine{animation:lg-shine 2.4s linear infinite}
+@keyframes lg-shine{0%{transform:translateX(-120%)}60%,100%{transform:translateX(220%)}}
+.lg-ping{animation:lg-ping 1.6s ease-out infinite}
+@keyframes lg-ping{0%{box-shadow:0 0 0 0 #FF9F4380}100%{box-shadow:0 0 0 12px #FF9F4300}}
+@media (prefers-reduced-motion: reduce){.lg-pop,.lg-rise,.lg-shine,.lg-ping{animation:none}.lg-shine{opacity:0}}
+button,a,input,select,[role="radio"],[role="switch"],[role="checkbox"],[role="button"],[role="tab"]{min-width:24px;min-height:24px}
+
+.mv-tap{animation:mv-tap 1.6s ease-in-out infinite}
+@keyframes mv-tap{0%,100%{box-shadow:0 0 0 0 #D4FA8599}60%{box-shadow:0 0 0 10px #D4FA8500}}
+.mv-shim{background:linear-gradient(90deg,#1c1c1c 0,#262626 40%,#1c1c1c 80%);background-size:300% 100%;animation:mv-shim 1.4s linear infinite}
+@keyframes mv-shim{0%{background-position:100% 0}100%{background-position:-50% 0}}
+.mv-fade{animation:mv-fade 3s ease-in-out infinite}
+@keyframes mv-fade{0%,20%{filter:none;opacity:1}55%,100%{filter:grayscale(1);opacity:.55}}
+.mv-drop{animation:mv-drop 3s cubic-bezier(.3,1.4,.5,1) infinite}
+@keyframes mv-drop{0%{transform:translateY(-40px) scale(.6);opacity:0}25%,100%{transform:none;opacity:1}}
+.mv-tilt{animation:mv-tilt 2.4s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes mv-tilt{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.mv-in{animation:mv-in 3.6s ease-out infinite}
+@keyframes mv-in{0%{transform:translateY(-16px);opacity:0}12%,88%{transform:none;opacity:1}100%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.mv-tap,.mv-shim,.mv-fade,.mv-drop,.mv-tilt,.mv-in{animation:none}}
+</style><div style="width: 100%; height: max(100dvh, 844px); box-sizing: border-box; overflow: hidden; position: relative; background: #101010; color: #F5F5F7; font-family: Inter, system-ui, sans-serif"><div style="position: absolute; left: 16px; right: 16px; top: 24px; bottom: 104px; display: flex; flex-direction: column; gap: 24px;"><div style="display: flex; justify-content: space-between; align-items: center"><span aria-label="ginga" style="font: 900 24px/1 Archivo, Inter, sans-serif; letter-spacing: -0.04em; white-space: nowrap"><span style="display: inline-block; transform: translateY(0.05em) rotate(-5deg)">g</span><span style="display: inline-block; transform: translateY(-0.067em) rotate(4deg)">i</span><span style="display: inline-block; transform: translateY(0.033em) rotate(-3deg)">n</span><span style="display: inline-block; transform: translateY(-0.05em) rotate(5deg)">g</span><span style="display: inline-block; transform: translateY(0.042em) rotate(-4deg)">a</span><span style="color: #D4FA85">.</span></span><div style="display: flex; gap: 8px"><div class="mv-shim" style="width: 56px; height: 32px; border-radius: 16px;"></div><div class="mv-shim" style="width: 56px; height: 32px; border-radius: 16px;"></div><div class="mv-shim" style="width: 48px; height: 32px; border-radius: 16px;"></div></div></div><div class="mv-shim" style="width: 100%; height: 88px; border-radius: 16px;"></div><div style="display: grid; gap: 16px; justify-items: center; padding: 16px 0"><div class="mv-shim" style="width: 72px; height: 72px; border-radius: 36px; margin-left: 0px"></div><div class="mv-shim" style="width: 72px; height: 72px; border-radius: 36px; margin-left: 96px"></div><div class="mv-shim" style="width: 72px; height: 72px; border-radius: 36px; margin-left: -64px"></div><div class="mv-shim" style="width: 72px; height: 72px; border-radius: 36px; margin-left: 48px"></div></div><div style="display: grid; gap: 8px"><div class="mv-shim" style="width: 60%; height: 16px; border-radius: 8px;"></div><div class="mv-shim" style="width: 90%; height: 12px; border-radius: 8px;"></div></div><div role="status" style="margin-top: auto; text-align: center; padding-bottom: 8px"><span style="font: 700 13px Inter, sans-serif; color: #A0A0A5;">Carregando seu treino…</span></div></div><nav aria-label="Menu principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: #161616; border-top: 1px solid #262626; display: flex; justify-content: center; padding: 8px 8px 16px; box-sizing: border-box; z-index: 5"><button type="button" aria-current="page" style="flex: 1; max-width: 128px; border: 0; background: none; display: grid; justify-items: center; color: #D4FA85; font: 600 12px Inter, sans-serif"><span style="display: grid; place-items: center; width: 56px; height: 32px; border-radius: 16px; background: #d4fa8522"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 24px; height: 24px; display: block"><path fill="#D4FA85" d="M12 3 2.5 11h2.7v10h5v-6h3.6v6h5V11h2.7L12 3Z"></path></svg></span>Hoje</button><button type="button" style="flex: 1; max-width: 128px; border: 0; background: none; display: grid; justify-items: center; color: #A0A0A5; font: 600 12px Inter, sans-serif"><span style="display: grid; place-items: center; width: 56px; height: 32px; border-radius: 16px; background: transparent"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 24px; height: 24px; display: block"><path fill="#A0A0A5" d="M12 1.5 3.5 5v6.2c0 5.3 3.6 9.9 8.5 11.3 4.9-1.4 8.5-6 8.5-11.3V5L12 1.5Z"></path><path fill="#0006" d="M12 4.2 6 6.7v4.5c0 3.9 2.5 7.4 6 8.6V4.2Z"></path></svg></span>Liga</button><button type="button" style="flex: 1; max-width: 128px; border: 0; background: none; display: grid; justify-items: center; color: #A0A0A5; font: 600 12px Inter, sans-serif"><span style="display: grid; place-items: center; width: 56px; height: 32px; border-radius: 16px; background: transparent"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 24px; height: 24px; display: block"><circle cx="12" cy="8" r="4.5" fill="#A0A0A5"></circle><path fill="#A0A0A5" d="M3.5 21.5c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7h-17Z"></path></svg></span>Perfil</button></nav></div>

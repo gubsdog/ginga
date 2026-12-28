@@ -1,0 +1,48 @@
+<style>
+body{margin:0}
+@keyframes gg-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes gg-bob{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.gg-pulse{animation:gg-pulse 1.6s ease-in-out infinite}
+.gg-bob{animation:gg-bob 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.gg-pulse,.gg-bob{animation:none}}
+@property --xp{syntax:"<integer>";inherits:false;initial-value:0}
+.bx-bob{animation:bx-bob 2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bx-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.bx-halo{animation:bx-halo 2s ease-in-out infinite}
+@keyframes bx-halo{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+.bx-hint{animation:bx-hint 1.6s ease-in-out infinite}
+@keyframes bx-hint{0%,100%{opacity:.5}50%{opacity:1}}
+.bx-rays{animation:bx-spin 12s linear infinite}
+@keyframes bx-spin{to{transform:rotate(360deg)}}
+.bx-fly{animation:bx-fly 1.4s ease-out infinite}
+@keyframes bx-fly{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.bx-count{animation:bx-count 1.6s cubic-bezier(.2,.8,.2,1) both;counter-reset:xp var(--xp)}
+.bx-count::after{content:"+" counter(xp)}
+@keyframes bx-count{from{--xp:0}to{--xp:120}}
+.bx-in{animation:bx-in .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes bx-in{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+/* sequência completa (6 s em loop) */
+.sq-chest{animation:sq-chest 6s infinite;transform-origin:50% 100%}
+@keyframes sq-chest{0%,18%{transform:translateY(0) scale(1)}9%{transform:translateY(-8px)}22%{transform:rotate(-5deg)}26%{transform:rotate(5deg)}30%{transform:rotate(-6deg)}34%{transform:rotate(6deg)}38%{transform:scale(1.06,.94)}42%,92%{transform:translateY(-112px) scale(.72)}100%{transform:none}}
+.sq-lid{animation:sq-lid 6s infinite;transform-box:fill-box;transform-origin:100% 100%}
+@keyframes sq-lid{0%,38%{transform:none}46%,92%{transform:translate(18px,-54px) rotate(28deg)}100%{transform:none}}
+.sq-lock{animation:sq-lock 6s infinite}
+@keyframes sq-lock{0%,38%{transform:none;opacity:1}44%,96%{transform:translateY(60px) rotate(40deg);opacity:0}100%{opacity:1;transform:none}}
+.sq-glow{animation:sq-glow 6s infinite}
+@keyframes sq-glow{0%,38%{opacity:0}46%,92%{opacity:1}100%{opacity:0}}
+.sq-flash{animation:sq-flash 6s infinite}
+@keyframes sq-flash{0%,38%{opacity:0}41%{opacity:.85}52%,100%{opacity:0}}
+.sq-closed{animation:sq-closed 6s infinite}
+@keyframes sq-closed{0%,34%{opacity:1}40%,96%{opacity:0}100%{opacity:1}}
+.sq-prize{animation:sq-prize 6s infinite}
+@keyframes sq-prize{0%,48%{opacity:0;transform:translateY(24px) scale(.9)}56%,92%{opacity:1;transform:none}100%{opacity:0}}
+.sq-count{animation:sq-count 6s infinite;counter-reset:xp var(--xp)}
+.sq-count::after{content:"+" counter(xp)}
+@keyframes sq-count{0%,52%{--xp:0}72%,100%{--xp:120}}
+@media (prefers-reduced-motion: reduce){
+ .bx-bob,.bx-halo,.bx-hint,.bx-rays,.bx-fly,.bx-in,.sq-chest,.sq-lid,.sq-lock,.sq-glow,.sq-flash,.sq-closed,.sq-prize{animation:none}
+ .bx-count,.sq-count{animation:none;--xp:120}.sq-glow,.sq-prize{opacity:1}.sq-closed,.sq-flash,.bx-fly{opacity:0}}
+.bx-full{position:absolute;left:50%;top:444px;width:1400px;height:1400px;margin:-700px 0 0 -700px;border-radius:50%;background:repeating-conic-gradient(#F5C84B40 0 7deg,#0000 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 6%,#000a 28%,#0000 60%);mask:radial-gradient(circle,#000 6%,#000a 28%,#0000 60%);animation:bx-full 24s linear infinite;pointer-events:none}
+@keyframes bx-full{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.bx-full{animation:none}}
+</style><div style="width: 100%; height: max(100dvh, 844px); box-sizing: border-box; overflow: hidden; position: relative; background: #101010; color: #F5F5F7; font-family: Inter, system-ui, sans-serif"><div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 44%, #3a2a12 0, #101010 62%)"></div><div class="bx-full" aria-hidden="true"></div><button type="button" aria-label="Fechar" style="position: absolute; left: 16px; top: 16px; width: 48px; height: 48px; border: 0; border-radius: 16px; background: #202020; display: grid; place-items: center; padding: 0"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 20px; height: 20px; display: block"><path stroke="#F5F5F7" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"></path></svg></button><div style="position: absolute; left: 24px; right: 24px; top: 96px; text-align: center; display: grid; gap: 16px; justify-items: center"><div style="font: 800 11px Inter, sans-serif; letter-spacing: 0.08em; color: #F5C84B">VOLTA 2 COMPLETA</div><span style="font: 900 32px/1.1 Archivo, Inter, sans-serif; letter-spacing: -0.01em;">4 de 4 treinos.<br>O baú é seu!</span><div aria-label="4 de 4 treinos feitos" style="display: flex; gap: 8px; justify-content: center"><span style="width: 32px; height: 32px; border-radius: 50%; background: #D4FA85; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 16px; height: 16px; display: block"><path fill="none" stroke="#1b2a07" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span style="width: 32px; height: 32px; border-radius: 50%; background: #D4FA85; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 16px; height: 16px; display: block"><path fill="none" stroke="#1b2a07" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span style="width: 32px; height: 32px; border-radius: 50%; background: #D4FA85; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 16px; height: 16px; display: block"><path fill="none" stroke="#1b2a07" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span style="width: 32px; height: 32px; border-radius: 50%; background: #D4FA85; display: grid; place-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 16px; height: 16px; display: block"><path fill="none" stroke="#1b2a07" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span></div></div><div aria-hidden="true" class="bx-halo" style="position: absolute; left: 51px; top: 296px; width: 288px; height: 288px; border-radius: 50%; background: radial-gradient(circle, #FF9F4355 0, #FF9F4300 66%)"></div><button type="button" aria-label="Abrir o baú" class="bx-bob" style="position: absolute; left: 91px; top: 352px; width: 208px; height: 184px; border: 0; background: none; padding: 0; cursor: pointer"><svg role="img" aria-label="Baú da volta fechado" viewBox="0 0 200 170" style="width: 208px; height: 177px; display: block; overflow: visible"><ellipse cx="100" cy="162" rx="78" ry="8" fill="#000" opacity="0.45"></ellipse><g class="" opacity="0"><ellipse cx="100" cy="84" rx="74" ry="14" fill="#FFE08A"></ellipse><path d="M34 84 L10 -10 H190 L166 84 Z" fill="url(#bxbeam)" opacity="0.55"></path></g><defs><linearGradient id="bxbeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE08A"></stop><stop offset="1" stop-color="#FFE08A" stop-opacity="0"></stop></linearGradient></defs><rect x="20" y="82" width="160" height="78" rx="14" fill="#FF9F43"></rect><rect x="20" y="82" width="160" height="12" fill="#d9822f"></rect><rect x="38" y="82" width="14" height="78" fill="#d9822f"></rect><rect x="148" y="82" width="14" height="78" fill="#d9822f"></rect><rect x="20" y="146" width="160" height="14" rx="7" fill="#c9741f"></rect><g class="" ><path d="M20 84 V62 Q20 22 100 22 Q180 22 180 62 V84 Z" fill="#FFB86B"></path><path d="M38 84 V44 Q42 30 52 27 V84 Z" fill="#e8964a"></path><path d="M148 27 Q158 30 162 44 V84 H148 Z" fill="#e8964a"></path><path d="M20 84 H180" stroke="#c9741f" stroke-width="4"></path></g><g class=""><rect x="84" y="66" width="32" height="36" rx="8" fill="#D4FA85" stroke="#101010" stroke-width="3"></rect><circle cx="100" cy="80" r="5" fill="#1b2a07"></circle><rect x="98" y="82" width="4" height="10" rx="2" fill="#1b2a07"></rect></g></svg></button><div class="bx-hint" style="position: absolute; left: 0; right: 0; top: 568px; text-align: center"><span style="font: 700 14px Inter, sans-serif; color: #e8c79a;">Toque no baú para abrir</span></div><div style="position: absolute; left: 16px; right: 16px; top: 624px; padding: 16px; border-radius: 16px; background: #1a1a1a; border: 1px solid #262626; display: flex; gap: 16px; align-items: center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 24px; height: 24px; display: block"><path fill="#D4FA85" d="M13.5 1 4 14h6.5L9.5 23 20 9.5h-6.6L13.5 1Z"></path></svg><div><span style="font: 800 14px Inter, sans-serif;">Dentro: XP surpresa</span><div><span style="font: 500 12px Inter, sans-serif; color: #A0A0A5;">De 50 a 150 XP. Às vezes vem um protetor de sequência.</span></div></div></div><div style="position: absolute; left: 16px; right: 16px; bottom: 24px"><button type="button" style="width: 100%; height: 56px; border: 0; border-radius: 16px; background: #D4FA85; color: #121212; box-shadow: 0 6px 0 #8fb04f; font: 900 16px Archivo, Inter, sans-serif; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer">ABRIR BAÚ</button></div></div>
