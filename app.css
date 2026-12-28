@@ -470,3 +470,7 @@ button.ban{width:100%;text-align:left}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tbtn{min-height:56px;padding:8px 12px;border-radius:14px;border:1px solid var(--ln);background:#222;color:var(--ink);font:600 13px/1.25 Inter,sans-serif;text-align:left}
 .tbtn:active{background:#2c2c2c}
+.bugtab{position:fixed;right:0;top:58%;z-index:55;display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border:1px solid #3a3a3a;border-right:0;border-radius:12px 0 0 12px;background:#1d1d1dee;color:#FF7A90;font:800 11px Inter,sans-serif;letter-spacing:.04em;box-shadow:-4px 4px 16px #0006}
+.bugtab span{writing-mode:vertical-rl;transform:rotate(180deg);color:#d6d6da}
+.bugtab:active{background:#2a2a2a}
+.bugico{width:64px;height:64px;border-radius:32px;background:#3a1a22;color:#FF7A90;display:grid;place-items:center}

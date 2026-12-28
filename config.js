@@ -4,3 +4,6 @@ window.GINGA_NET = { url: 'https://xlvsjrfzyjnkqyiztltv.supabase.co', key: 'sb_p
 
 // Link do grupo da turma no WhatsApp (convite do grupo). Deixe '' enquanto não tiver.
 window.GINGA_GRUPO = 'https://chat.whatsapp.com/LWnMuNV93LJIUDtDY6EIcW';
+
+// Grupo do WhatsApp para avisar bugs e tirar dúvidas.
+window.GINGA_BUGS = 'https://chat.whatsapp.com/Gcp4p3I1QcbG2fRJRC3oys';

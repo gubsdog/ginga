@@ -2207,6 +2207,27 @@ ${T.map(([g,its],gi)=>`<section class="col" style="gap:8px"><span class="lbl" st
   setInterval(()=>{pill.style.display=document.querySelector('.telasbg')?'none':''},400);
 }
 
+/* ---------- botão de bug (sempre visível) ---------- */
+{const BUGS=window.GINGA_BUGS||'';
+ if(BUGS){
+  const bugTexto=()=>{const dev=/iPhone|iPad/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android':'Computador';
+    return`Bug no Ginga (versão ${VERSAO})\nAparelho: ${dev} · ${innerWidth}x${innerHeight}\nTela: ${U.scr||'?'}\nData: ${new Date().toLocaleString('pt-BR')}\n\nO que aconteceu:\n`};
+  bugLink=()=>BUGS;
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="'+BUGS+'"]');if(!a)return;try{navigator.clipboard&&navigator.clipboard.writeText(bugTexto())}catch(x){}setTimeout(()=>toast('Os dados do aparelho foram copiados. Cole no grupo junto com o print.',4200),200)},true);
+  const BUGIC='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 4.5a3 3 0 0 1 6 0V6h-6V4.5ZM6.3 7.6 4.2 5.5 2.8 6.9l2.1 2.1A6 6 0 0 0 5 10H2v2h3v1a7 7 0 0 0 .2 1.5H2v2h3.9A7 7 0 0 0 11 20.9V11h2v9.9a7 7 0 0 0 5.1-4.4H22v-2h-3.2A7 7 0 0 0 19 13v-1h3v-2h-3a6 6 0 0 0 .1-1l2.1-2.1-1.4-1.4-2.1 2.1A3 3 0 0 0 15 7H9a3 3 0 0 0-2.7.6Z"/></svg>';
+  const sheetBug=()=>{const el=document.createElement('div');el.className='sheetbg bugbg';
+    el.innerHTML=`<div class="sheet" role="dialog" aria-label="Avisar um bug"><span class="grab"></span>
+<div class="col" style="text-align:center;justify-items:center"><span class="bugico">${BUGIC.replace('width="16" height="16"','width="32" height="32"')}</span><h1>Achou um bug?</h1><p class="mu">Avise no grupo de bugs e dúvidas do Ginga. Isso ajuda muito nesta fase de teste.</p></div>
+<div class="card" style="gap:16px"><div class="step"><span class="nb">1</span><p class="sm">Tire um <b>print</b> da tela com o problema. Se precisar, feche isto, tire o print e toque no botão de novo.</p></div>
+<div class="step"><span class="nb">2</span><p class="sm">Toque em <b>Abrir o grupo</b>. Os dados do seu aparelho já vão copiados.</p></div>
+<div class="step"><span class="nb">3</span><p class="sm">No grupo, cole o texto, mande o print e conte o que aconteceu.</p></div></div>
+<a class="btn" href="${esc(BUGS)}" target="_blank" rel="noopener" style="text-decoration:none">Abrir o grupo de bugs</a>
+<button class="link" type="button" data-x="1">Agora não</button></div>`;
+    el.addEventListener('click',e=>{if(e.target===el||e.target.closest('[data-x]')||e.target.closest('a'))setTimeout(()=>el.remove(),50)});document.body.append(el)};
+  const tab=document.createElement('button');tab.type='button';tab.className='bugtab';tab.setAttribute('aria-label','Avisar um bug');tab.innerHTML=BUGIC+'<span>Bug?</span>';tab.addEventListener('click',sheetBug);document.body.append(tab);
+  setInterval(()=>{tab.style.display=document.querySelector('.bugbg,.telasbg')||U.scr==='splash'?'none':''},400);
+ }}
+
 /* ================= início ================= */
 if(S.profile&&!S.start)S.start=tk();
 if(S.profile)catchUp();
