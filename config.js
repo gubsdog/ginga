@@ -7,3 +7,6 @@ window.GINGA_GRUPO = 'https://chat.whatsapp.com/LWnMuNV93LJIUDtDY6EIcW';
 
 // Grupo do WhatsApp para avisar bugs e tirar dúvidas.
 window.GINGA_BUGS = 'https://chat.whatsapp.com/Gcp4p3I1QcbG2fRJRC3oys';
+
+// Chave PÚBLICA dos avisos no celular (pode ficar no site). A privada fica só no Supabase.
+window.GINGA_VAPID = 'BOk16C8adozJAyQQ2UhLyBc8zaDeIk1aGB59UwJtqe077xDeSZfQXmES0exsN7zxWJC183o1IFweI7e0vzmZ4QI';

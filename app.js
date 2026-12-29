@@ -1243,7 +1243,7 @@ R.extrafim=p=>{if(p.full)return _xfim(p);const d=EXDEF.find(e=>e[0]===p.id),k=tk
   <div class="col" style="gap:8px;justify-items:center"><span class="lbl" style="color:var(--ac)">Extra feito · ${3-left} de 3</span><h1 style="font-size:32px">${esc(d[1])}</h1>
   <p class="mu">${p.xp?`+${p.xp} XP na conta.`:'Esse extra já tinha sido feito hoje.'} ${left?`Falta${left>1?'m':''} ${left} para completar o dia.`:''}</p></div>
   <div style="text-align:left">${extrasBlock(k)}</div><div class="grow"></div><button class="btn" type="button" data-a="flow">Continuar</button></div>`};
-const VERSAO=NET?'0.8 beta':'0.6 beta',BUG_WA='5561994244936'; // número do WhatsApp com DDI e DDD, só dígitos (ex.: 5561999999999)
+const VERSAO=NET?'0.9 beta':'0.6 beta',BUG_WA='5561994244936'; // número do WhatsApp com DDI e DDD, só dígitos (ex.: 5561999999999)
 function bugLink(){const dev=/iPhone|iPad/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android':'Computador';
   const t=`Bug no Ginga (versão de teste ${VERSAO})\nAparelho: ${dev} · ${innerWidth}x${innerHeight}\nData: ${new Date().toLocaleString('pt-BR')}\n\nO que aconteceu:\n\nEm qual tela:\n`;
   return`https://wa.me/${BUG_WA}?text=${encodeURIComponent(t)}`}
@@ -1497,7 +1497,7 @@ const GESTOS=[['👍','Joinha'],['✌️','Paz e amor'],['🤙','Hang loose'],['
 let CAM=null;
 function camStop(){try{CAM?.getTracks().forEach(t=>t.stop())}catch(e){}CAM=null}
 setInterval(()=>{if(CAM&&U.scr!=='cam')camStop()},800);
-function openCam(ctx){go('cam',{ctx,g:GESTOS[Math.floor(Math.random()*GESTOS.length)],mural:true,face:'user'},ctx==='rel'?{replace:true}:{})}
+function openCam(ctx){go('cam',{ctx,g:GESTOS[Math.floor(Math.random()*GESTOS.length)],mural:false,face:'user'},ctx==='rel'?{replace:true}:{})}
 R.cam=p=>{const k=tk(),done=S.photoDays[k],[em,nm]=p.g;
   const top=`<div class="row sb"><button type="button" class="iconbtn" aria-label="Fechar câmera" data-a="camclose">${ic('x','#F5F5F7',20)}</button><span class="chip" style="background:#1e2614;color:var(--ac)">${ic('bolt','#D4FA85',14)}+${XP.foto} XP</span></div>`;
   const gesto=`<div class="gesto"><span class="gem">${em}</span><div><span class="lbl" style="color:var(--ac)">Gesto da foto · sorteado agora</span><b>${nm}</b><span class="xs mu">Faça o gesto e tire a foto na hora.</span></div></div>`;
@@ -1836,7 +1836,7 @@ function cqSheet(id){const c=CQ.find(x=>x.id===id),g=CAT.find(x=>x.id===c.g),s=c
    Privado (só a pessoa): user_state, research_snapshots, consents.
    Público para a liga: nome, XP da semana, sequência, se treinou hoje, mural. */
 let sb=null,UID=null,EMAIL='',REV=null,PUSHED=0,LB=null,CLOSING=null,CONSENT=false,SYNCERR=false,pushing=null,again=false,PUB='',RES='',PNAME='';
-const CONSENT_V='2026-12-27';
+const CONSENT_V='2026-12-28';
 try{sb=window.supabase.createClient(NET.url,NET.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})}catch(e){}
 const lget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -1885,7 +1885,7 @@ async function loadLB(){
       sb.from('profiles').select('id,name,created_at').order('created_at').order('id'),
       sb.from('weekly_scores').select('user_id,week,xp,streak,days,perfect,updated_at').in('week',[wk,prev]),
       sb.from('daily_status').select('user_id,day,status').gte('day',y).lte('day',k),
-      sb.from('mural').select('user_id,kind,ref,amount,created_at').order('created_at',{ascending:false}).limit(30),
+      sb.from('mural').select('*').order('created_at',{ascending:false}).limit(30),
       sb.from('boras').select('sender,receiver,day,seen_at')])).map(chk);
     if(id!==UID)return;
     const used=new Set([S.profile.name]),names={};for(const x of p){if(x.id===id){names[id]=S.profile.name;continue}const base=String(x.name||'').trim()||'Atleta';let n=base,i=2;while(used.has(n))n=base+' '+i++;used.add(n);names[x.id]=n}
@@ -1953,7 +1953,7 @@ TPLW['Liga-Boasvindas']=()=>{const f=()=>{S.ligaSeen=true;save();root('liga',{ta
 const fld=(id,l,t,ex='')=>`<label class="col"><span class="sm mu">${l}</span><input class="field" id="${id}" type="${t}" ${ex}></label>`;
 const AF={};document.addEventListener('input',e=>{if(e.target.id&&/^(cNome|cMail|cCod)$/.test(e.target.id))AF[e.target.id]=e.target.value});
 try{const c=new URLSearchParams(location.search).get('convite');if(c)AF.cCod=c.slice(0,60)}catch(e){}
-const CTXT='Concordo que o Ginga guarde meus dados de treino, dores, saúde, idade, altura e peso para montar meus treinos, e que a equipe do Ginga veja esses dados nesta fase de teste para acompanhar se o app está fazendo bem. Ninguém da liga vê isso: lá só aparecem meu nome, XP, sequência, conquistas e se treinei hoje. Posso apagar tudo quando quiser.';
+const CTXT='Concordo que o Ginga guarde meus dados de treino, dores, saúde, idade, altura e peso para montar meus treinos, e que a equipe do Ginga veja esses dados nesta fase de teste para acompanhar se o app está fazendo bem. Ninguém da liga vê isso: lá só aparecem meu nome, XP, sequência, conquistas e se treinei hoje. Se eu escolher mostrar uma foto do treino no Mural, ela fica visível para a turma da liga por 7 dias e depois é apagada. Enviar foto é opcional. Posso apagar tudo quando quiser.';
 const cbox=`<label class="row g16" style="align-items:flex-start;padding:16px;border-radius:16px;background:var(--sf);border:1px solid var(--ln)"><input type="checkbox" id="cOk" style="width:24px;height:24px;accent-color:#D4FA85;flex:none;margin:0"><span class="sm mu">${CTXT}</span></label><button class="link" type="button" data-a="privacidade">Ler a página de privacidade</button>`;
 R.criar=()=>`<div class="full">${authHead('criar')}
 <form class="col16" id="fCriar" novalidate>${fld('cNome','Seu nome ou apelido (aparece na liga)','text',`maxlength="18" autocomplete="nickname" value="${esc(AF.cNome||'')}"`)}
@@ -2012,7 +2012,7 @@ R.senha=()=>`<div class="full"><div class="row g16"><button type="button" class=
 async function novaSenha(){const p=$('#cSen').value;if(p.length<8)return $('#aMsg').textContent='A senha precisa ter pelo menos 8 caracteres.';const r=await sb.auth.updateUser({password:p});if(r.error)return $('#aMsg').textContent=/same/i.test(r.error.code+r.error.message)?'Escolha uma senha diferente da atual.':authErr(r.error);toast('Senha trocada.');back()}
 ACT.senha=()=>go('senha');ACT.privacidade=()=>{const c=$('#cOk');AF.ok=c&&c.checked;go('privacidade')};
 R.privacidade=()=>`<div class="full"><div class="row g16"><button type="button" class="iconbtn" aria-label="Voltar" data-a="back">${ic('back','#F5F5F7',22)}</button><h1>Privacidade</h1></div>
-${[['O que o Ginga guarda','Nome ou apelido, e-mail, idade, sexo, altura, peso, dores, respostas de saúde, treinos feitos, check-ups e comentários que você escrever. Nunca pedimos CPF, RG, endereço ou dados de cartão.'],['Para quê','Montar e adaptar seu treino, salvar seu progresso e, nesta fase de teste, acompanhar se o app está fazendo bem para as pessoas.'],['O que a liga vê','Seu nome, XP da semana, sequência, conquistas, baús, desafios feitos e se você treinou ou descansou hoje. Mais nada.'],['Quem mais vê','A equipe do Ginga (hoje, o Gubbio) consegue ver todos os seus dados para cuidar do teste. Eles não são vendidos nem compartilhados. O armazenamento é feito pelo Supabase, e os servidores podem ficar fora do Brasil.'],['Fotos','A foto do treino não sai do seu celular. A liga só vê que você registrou.'],['Seus direitos','Você pode ver e corrigir seus dados no Perfil, retirar seu consentimento e apagar a conta e todos os dados em Perfil › Sua conta › Apagar minha conta. Dúvidas: fale com o Gubbio em Perfil › Ajuda.'],['Saúde','O Ginga não substitui médico, fisioterapeuta ou profissional de educação física. O app é para quem tem 16 anos ou mais.']].map(([t,d])=>`<div class="card"><b>${t}</b><p class="sm mu" style="margin:0">${d}</p></div>`).join('')}<p class="xs mu" style="text-align:center">Versão de 27/12/2026</p></div>`;
+${[['O que o Ginga guarda','Nome ou apelido, e-mail, idade, sexo, altura, peso, dores, respostas de saúde, treinos feitos, check-ups e comentários que você escrever. Nunca pedimos CPF, RG, endereço ou dados de cartão.'],['Para quê','Montar e adaptar seu treino, salvar seu progresso e, nesta fase de teste, acompanhar se o app está fazendo bem para as pessoas.'],['Fotos','A foto do treino é opcional e vale +10 XP. Se você ligar \'Mostrar a foto no Mural\', a turma da liga vê a foto por 7 dias. Depois disso ela some e é apagada. Você pode apagar antes, no próprio Mural. Desligado, a foto fica só no seu celular e o Mural mostra apenas que você tirou a foto.'],['Avisos no celular','Só chegam se você permitir. Você escolhe no Perfil quais quer: Bora!, lembrete de treino, ranking e fotos. Nunca entre 22h e 7h, e os avisos não levam dados de saúde.'],['O que a liga vê','Seu nome, XP da semana, sequência, conquistas, baús, desafios feitos e se você treinou ou descansou hoje. Mais nada.'],['Quem mais vê','A equipe do Ginga (hoje, o Gubbio) consegue ver todos os seus dados para cuidar do teste. Eles não são vendidos nem compartilhados. O armazenamento é feito pelo Supabase, e os servidores podem ficar fora do Brasil.'],['Fotos','A foto do treino não sai do seu celular. A liga só vê que você registrou.'],['Seus direitos','Você pode ver e corrigir seus dados no Perfil, retirar seu consentimento e apagar a conta e todos os dados em Perfil › Sua conta › Apagar minha conta. Dúvidas: fale com o Gubbio em Perfil › Ajuda.'],['Saúde','O Ginga não substitui médico, fisioterapeuta ou profissional de educação física. O app é para quem tem 16 anos ou mais.']].map(([t,d])=>`<div class="card"><b>${t}</b><p class="sm mu" style="margin:0">${d}</p></div>`).join('')}<p class="xs mu" style="text-align:center">Versão de 27/12/2026</p></div>`;
 {const f=R.perfil;R.perfil=()=>{const li=(a,i,t,s,c='#A0A0A5')=>`<button type="button" data-a="${a}"><span class="lic">${ic(i,c,20)}</span><span style="flex:1"><b style="display:block;color:${c==='#FF6B6B'?c:'inherit'}">${t}</b>${s?`<span class="sm mu">${esc(s)}</span>`:''}</span>${ic('chev','#555',18)}</button>`;
   return f().replace(/<details class="dev">[\s\S]*?<\/details>/,`<section class="col16"><h2>Sua conta</h2><div class="grp">${li('syncnow','check','Progresso',SYNCERR?'Sem conexão. Toque para tentar salvar de novo':'Salvo na sua conta '+EMAIL,SYNCERR?'#FF9F43':'#D4FA85')}${li('senha','user','Trocar senha','')}${li('privacidade','heart','Privacidade','O que guardamos e quem vê')}${li('apagar','x','Apagar minha conta','','#FF6B6B')}</div></section>`)}}
 ACT.syncnow=async()=>{await pushDb();toast(SYNCERR?'Ainda sem conexão. Seu progresso está guardado neste aparelho.':'Tudo salvo.');if(U.scr==='perfil'){const y=scrollY;render();scrollTo(0,y)}};
@@ -2029,7 +2029,7 @@ if(!NET&&!CFG){CFG={largada:addK(tk(),2),epoca:0};lset('ginga-cfg',CFG)}
 const pRow=(n,c,me,i)=>`<div class="person" style="animation-delay:${.15+i*.07}s"><span class="av" style="background:${c}">${esc(n[0].toUpperCase())}</span><b style="flex:1">${esc(n)}${me?' (você)':''}</b><span class="gtag">na largada</span></div>`;
 const PRE=()=>!!(CFG&&CFG.largada&&S.profile&&tk()<CFG.largada);
 const isStand=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent);
+const isIOS=()=>window.__plat?window.__plat==='ios':/iPhone|iPad|iPod/.test(navigator.userAgent);
 const dataLonga=k=>parse(k).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
 const dataCurta=k=>{const[,m,d]=k.split('-');return`${d}/${m}`};
 const diasPara=k=>Math.round((parse(k)-parse(tk()))/864e5);
@@ -2186,6 +2186,8 @@ if(window.__demoDB){
     ['Liga e sequência',[
       ['Boas-vindas da liga',()=>{semear();root('tpl',{n:'Liga-Boasvindas'})}],
       ['Liga · ranking',()=>{fase('dia');S.ligaSeen=1;root('liga')}],
+      ['Mural com fotos (exemplo)',()=>{fase('dia');S.ligaSeen=1;fotosExemplo();LB=null;root('liga',{tab:'mural'});setTimeout(()=>loadLB(),50)}],
+      ['Tirar foto do treino (câmera)',()=>{fase('dia');openCam('treino')}],
       ['Sequência salva',()=>{semear();root('tpl',{n:'Sequencia-Salva'})}],
       ['Sequência perdida',()=>{semear();root('tpl',{n:'Sequencia-Perdida'})}],
       ['Protetor ganho',()=>{semear();root('tpl',{n:'Protetor-Ganho'})}],
@@ -2195,7 +2197,18 @@ if(window.__demoDB){
     ['Perfil e outros',[
       ['Perfil',()=>{fase('dia');root('perfil')}],['Conquistas',()=>{semear();root('perfil');go('cqs')}],
       ['Privacidade',()=>{semear();go('privacidade')}],['Trocar senha',()=>{semear();go('senha')}],
+      ['Avisos no celular (Perfil)',()=>{fase('dia');root('perfil');setTimeout(()=>{const a=document.getElementById('avisos');if(a)scrollTo(0,a.getBoundingClientRect().top+scrollY-16)},120)}],
+      ['Como os avisos chegam (exemplos)',()=>{fase('dia');goHome();setTimeout(bannerDemo,500)}],
+      ['Pedido para instalar · Android',()=>{fase('dia');window.__plat='and';BIP={prompt(){},userChoice:new Promise(r=>setTimeout(()=>r({outcome:'accepted'}),700))};goHome();setTimeout(()=>sheetInstalar(true),400)}],
+      ['Pedido para instalar · iPhone',()=>{fase('dia');window.__plat='ios';goHome();setTimeout(()=>sheetInstalar(true),400)}],
       ['Sem internet',()=>root('tpl',{n:'Sem-Internet'})],['Erro',()=>root('tpl',{n:'Erro'})]]]];
+  const fotosExemplo=()=>{const db=D.load(),F=window.__demoFiles,f=F.files();const cores=[['#D4FA85','#2a3a12'],['#8FD3FF','#12263a'],['#FF9F43','#3a2410']];
+    ['bot-0','bot-1','bot-3'].forEach((id,i)=>{const c=document.createElement('canvas');c.width=480;c.height=600;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,480,600);gr.addColorStop(0,cores[i][1]);gr.addColorStop(1,'#101010');g.fillStyle=gr;g.fillRect(0,0,480,600);
+      g.fillStyle=cores[i][0];g.beginPath();g.arc(240,250,90,0,7);g.fill();g.fillRect(150,350,180,160);g.fillStyle='#F5F5F7';g.font='800 30px Inter,sans-serif';g.textAlign='center';g.fillText('Foto de exemplo',240,570);
+      const ts=Date.now()-(i*26+2)*36e5,path=id+'/'+ts+'.jpg';f[path]={u:c.toDataURL('image/jpeg',.7),at:new Date(ts).toISOString()};
+      if(!db.mural.some(m=>m.foto===path))db.mural.push({id:db.mural.length+1,user_id:id,kind:'treino',ref:'foto',amount:null,foto:path,created_at:new Date(ts).toISOString()})});
+    if(!db.mural.some(m=>m.user_id==='bot-2'&&m.ref==='foto'))db.mural.push({id:db.mural.length+1,user_id:'bot-2',kind:'treino',ref:'foto',amount:null,foto:null,created_at:new Date(Date.now()-5*36e5).toISOString()});
+    F.setFiles(f);D.save(db)};
   const abrir=(gi,ii)=>{fecharSheets();try{T[gi][1][ii][1]();save()}catch(e){console.error(e);toast('Essa tela não abriu sozinha. Tente pelo fluxo normal.')}scrollTo(0,0)};
   const painel=()=>{fecharSheets();const el=document.createElement('div');el.className='sheetbg telasbg';
     el.innerHTML=`<div class="sheet telas" role="dialog" aria-label="Escolher tela"><span class="grab"></span><div class="row sb"><div class="col" style="gap:4px"><h2>Ver uma tela</h2><p class="xs mu">Só no app de teste. As telas funcionam como no app de verdade.</p></div><button class="iconbtn" type="button" data-x="1" aria-label="Fechar">${ic('x','#F5F5F7',20)}</button></div>
@@ -2227,6 +2240,122 @@ ${T.map(([g,its],gi)=>`<section class="col" style="gap:8px"><span class="lbl" st
   const tab=document.createElement('button');tab.type='button';tab.className='bugtab';tab.setAttribute('aria-label','Avisar um bug');tab.innerHTML=BUGIC+'<span>Bug?</span>';tab.addEventListener('click',sheetBug);document.body.append(tab);
   setInterval(()=>{tab.style.display=document.querySelector('.bugbg,.telasbg')||U.scr==='splash'?'none':''},400);
  }}
+
+/* ---------- fotos no Mural (beta 0.9) ----------
+   Foto opcional, tirada na hora. Com "Mostrar a foto no Mural" ligado, ela vai para a pasta
+   fechada "fotos" no Supabase e aparece no Mural da liga por 7 dias. Desligado, o Mural mostra
+   só que a pessoa tirou a foto. Depois de 7 dias a foto some e o app apaga o arquivo. */
+const FOTO_DIAS=7,FOTOURL={};
+const fotoViva=x=>x.foto&&Date.now()-new Date(x.created_at)<FOTO_DIAS*864e5;
+function encolher(dataUrl,max=960,q=.72){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',q)};im.onerror=no;im.src=dataUrl})}
+async function enviarFoto(entry,img){try{const blob=await encolher(img),path=`${UID}/${Date.now()}.jpg`;
+    const r=await sb.storage.from('fotos').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(r.error)throw r.error;entry.foto=path;FOTOURL[path]={u:img,exp:Date.now()+36e5}}
+  catch(e){toast('Não deu para enviar a foto agora. No Mural vai aparecer que você registrou o treino.',4200)}
+  (S.outbox=S.outbox||[]).push(entry);save();pushDb()}
+{const f=ACT.camsave;ACT.camsave=()=>{const img=U.p.img,mural=!!U.p.mural,ja=S.photoDays[tk()],ctx=U.p.ctx,g=U.p.g;f();if(ja||!img)return;
+  if(!mural){feed(`registrou o ${ctx==='rel'?'Relâmpago':'treino'} com foto`);save();return}
+  if(!NET||!sb||!UID)return;const ob=S.outbox||[],i=ob.map(x=>x.ref).lastIndexOf('foto');if(i<0)return;const entry=ob.splice(i,1)[0];save();enviarFoto(entry,img)}}
+{const f=R.cam;R.cam=p=>{const h=f(p);return typeof h!=='string'?h:h.replace('Mostrar no Mural</b><span class="sm mu">A galera da liga vê seu registro.</span>','Mostrar a foto no Mural</b><span class="sm mu">'+(p.mural?'A turma da liga vê a sua foto por 7 dias.':'Desligado: o Mural mostra só que você tirou a foto.')+'</span>').replace('A foto não sai do seu celular nesta versão.','Você escolhe se a foto aparece no Mural da liga. Ela some depois de 7 dias.')}}
+async function urlsFotos(){if(!LB||!sb)return;const ps=(LB.m||[]).filter(fotoViva).map(x=>x.foto).filter(p=>!FOTOURL[p]||FOTOURL[p].exp<Date.now()+6e4);if(!ps.length)return;
+  try{const r=await sb.storage.from('fotos').createSignedUrls(ps,3600);(r.data||[]).forEach(x=>{if(x.signedUrl)FOTOURL[x.path]={u:x.signedUrl,exp:Date.now()+36e5}});if(U.scr==='liga')refresh()}catch(e){}}
+let LIMPO=0;async function limparFotos(){if(!sb||!UID||Date.now()-LIMPO<36e5)return;LIMPO=Date.now();try{const r=await sb.storage.from('fotos').list(UID,{limit:100});
+  const velhas=(r.data||[]).filter(o=>o.created_at&&Date.now()-new Date(o.created_at)>FOTO_DIAS*864e5).map(o=>UID+'/'+o.name);if(velhas.length)await sb.storage.from('fotos').remove(velhas)}catch(e){}}
+{const f=loadLB;loadLB=async function(){const r=await f();urlsFotos();limparFotos();return r}}
+ACT.apagafoto=async id=>{const x=LB&&LB.m.find(m=>String(m.id)===String(id));if(!x||x.user_id!==UID)return;if(!confirmaFoto())return;
+  try{if(x.foto)await sb.storage.from('fotos').remove([x.foto]);await sb.from('mural').delete().eq('id',x.id);LB.m=LB.m.filter(m=>m!==x);toast('Foto apagada do Mural.');refresh()}catch(e){toast('Não deu para apagar agora. Tente de novo com internet.')}};
+const confirmaFoto=()=>true;
+const CAMIC=c=>`<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="${c}" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"/></svg>`;
+const fAgo=at=>{const m=Math.max(1,Math.round((Date.now()-new Date(at))/6e4));return m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:m<2880?'ontem':`há ${Math.floor(m/1440)} dias`};
+const fResta=at=>{const d=Math.ceil((new Date(at).getTime()+FOTO_DIAS*864e5-Date.now())/864e5);return d<=1?'some amanhã':`some em ${d} dias`};
+const fNome=x=>x.user_id===UID?'Você':esc(LB.names[x.user_id]);
+const fAv=x=>`<span class="av" style="background:${x.user_id===UID?'#D4FA85':avc(LB.names[x.user_id])}">${esc(LB.names[x.user_id][0].toUpperCase())}</span>`;
+const fImg=(x,cls='fimg')=>{const u=FOTOURL[x.foto]?.u;return`<div class="${cls}">${u?`<img src="${esc(u)}" alt="Foto do treino de ${esc(LB.names[x.user_id])}" loading="lazy" onerror="this.parentNode.classList.add('off')">`:''}<span>${CAMIC('#555')}</span></div>`};
+const fLay=()=>['grande','mini','faixa'].includes(S.fotoLay)?S.fotoLay:'grande';
+function fPost(x,lay){const me=x.user_id===UID,txt=`<p class="sm"><b>${fNome(x)}</b> postou uma foto do treino.</p>`;
+  if(lay==='grande')return`<article class="pf">${fAv(x)}<div class="pfb">${txt}<span class="xs mu">${fAgo(x.created_at)}</span>
+<button type="button" class="pfimg" data-a="verfoto:${x.id}" aria-label="Ver a foto maior">${fImg(x)}</button>
+<div class="row sb"><span class="xs mu row g8">${CAMIC('#A0A0A5')}${fResta(x.created_at)}</span>${me?`<button type="button" class="mini g" data-a="apagafoto:${x.id}">Apagar</button>`:''}</div></div></article>`;
+  if(lay==='mini')return`<div class="post">${fAv(x)}<div style="flex:1;display:grid;gap:4px">${txt}<span class="xs mu">${fAgo(x.created_at)} · ${fResta(x.created_at)}</span></div><button type="button" class="pfmini" data-a="verfoto:${x.id}" aria-label="Ver a foto">${fImg(x)}</button></div>`;
+  return`<div class="post">${fAv(x)}<div style="flex:1;display:grid;gap:4px">${txt}<span class="xs mu">${fAgo(x.created_at)}</span></div><button type="button" class="pfcam" data-a="verfoto:${x.id}" aria-label="Ver a foto">${CAMIC('#121212')}</button></div>`}
+{const base=ligaMural;ligaMural=function(){const h=base();if(!LB)return h;
+  const ini=h.indexOf('<div class="post">'),fim=h.indexOf('<p class="xs mu" style="text-align:center">O Mural mostra');if(ini<0||fim<0)return h;
+  const lay=fLay(),ms=LB.m.filter(x=>LB.names[x.user_id]),fotos=ms.filter(fotoViva);
+  const corpo=ms.map(x=>fotoViva(x)?fPost(x,lay):`<div class="post">${fAv(x)}<div style="flex:1;display:grid;gap:4px"><p class="sm"><b>${fNome(x)}</b> ${esc(muralTxt(x))}</p><span class="xs mu">${fAgo(x.created_at)}</span></div></div>`).join('');
+  const faixa=lay==='faixa'&&fotos.length?`<section class="col" style="gap:8px"><div class="row sb"><h2>Fotos da semana</h2><span class="sm mu">${fotos.length}</span></div><div class="ffaixa">${fotos.map(x=>`<button type="button" class="ftile" data-a="verfoto:${x.id}">${fImg(x)}<span class="ftn">${fNome(x)}</span></button>`).join('')}</div></section>`:'';
+  const demo=window.__demoDB?`<div class="card" style="gap:8px;border-style:dashed;border-color:#F5C84B66"><span class="xs" style="color:#F5C84B">Só no app de teste · visual das fotos</span><div class="seg">${[['grande','Grande'],['mini','Miniatura'],['faixa','Faixa']].map(([k,t])=>`<button type="button" class="${lay===k?'on':''}" data-a="fotolay:${k}">${t}</button>`).join('')}</div></div>`:'';
+  return h.slice(0,ini)+demo+faixa+corpo+h.slice(fim)}}
+ACT.fotolay=k=>{S.fotoLay=k;save();refresh()};
+ACT.verfoto=id=>{const x=LB&&LB.m.find(m=>String(m.id)===String(id));if(!x||!fotoViva(x))return;const me=x.user_id===UID;
+  const el=document.createElement('div');el.className='sheetbg';
+  el.innerHTML=`<div class="sheet" role="dialog" aria-label="Foto do treino"><span class="grab"></span><div class="row g16">${fAv(x)}<div style="flex:1"><b class="sm">${fNome(x)}</b><span class="xs mu" style="display:block">${fAgo(x.created_at)} · ${fResta(x.created_at)}</span></div><button class="iconbtn" type="button" data-x="1" aria-label="Fechar">${ic('x','#F5F5F7',20)}</button></div>
+${fImg(x,'fimg fbig')}${me?`<button type="button" class="sec" data-d="1">Apagar do Mural</button>`:''}</div>`;
+  el.addEventListener('click',e=>{if(e.target===el||e.target.closest('[data-x]'))el.remove();if(e.target.closest('[data-d]')){el.remove();ACT.apagafoto(x.id)}});document.body.append(el)};
+
+/* ================= avisos no celular e instalar (beta 0.9) =================
+   O celular assina os avisos (Web Push) e o banco decide quando mandar:
+   Bora!, foto nova, ranking e lembrete de treino (veja supabase-avisos.sql). */
+const VAPIDK=window.GINGA_VAPID||'';
+const b64u=s=>{const b=atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const isMob=()=>!!window.__plat||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+const iosInApp=()=>!window.__plat&&isIOS()&&!/Safari\//.test(navigator.userAgent);   // Instagram, Facebook e outros navegadores de dentro de apps
+let BIP=null,PUSHT=0;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;setTimeout(talvezInstalar,1200)});
+addEventListener('appinstalled',()=>{S.instOk=true;BIP=null;save();document.querySelectorAll('.instbg').forEach(x=>x.remove());toast('Pronto! O Ginga está na sua tela inicial.',3600);refresh()});
+
+async function assinarPush(forca){
+  if(!NET||!sb||!UID||!VAPIDK||!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window)||Notification.permission!=='granted')return false;
+  if(!forca&&Date.now()-PUSHT<6*36e5)return!!S.pushOk;PUSHT=Date.now();
+  try{const reg=await navigator.serviceWorker.getRegistration();if(!reg)return false;
+    let s=await reg.pushManager.getSubscription();if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPIDK)});
+    const j=s.toJSON(),r=await sb.rpc('salvar_aviso',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});if(r.error)throw r.error;
+    S.pushOk=true;S.pushEp=j.endpoint;save();return true}catch(e){S.pushOk=false;save();return false}}
+{const f=ACT.aviso;ACT.aviso=async(...a)=>{if(isIOS()&&!isStand())return sheetInstalar();const r=await f(...a);if('Notification'in window&&Notification.permission==='granted'){await assinarPush(true);refresh()}return r}}
+{const f=loadLB;loadLB=async function(){const r=await f();assinarPush();lerPrefs();return r}}
+{const f=leave;leave=async function(...a){try{if(sb&&S.pushEp)await sb.rpc('tirar_aviso',{p_endpoint:S.pushEp})}catch(e){}S.pushOk=false;S.pushEp=null;return f.apply(this,a)}}
+
+/* o que a pessoa quer receber */
+const AVT=[['bora','hand','Bora! da turma','Na hora em que alguém te manda'],['treino','clock','Lembrete de treino','19h, e às 21h se a sequência estiver em risco'],['ranking','medal','Te passaram na liga','No máximo 1 por dia'],['fotos','heart','Fotos novas no Mural','Só se você ainda não treinou, 1 por dia']];
+const avp=()=>Object.assign({bora:true,treino:true,ranking:true,fotos:true},S.avp||{});
+let PREFS=0;async function lerPrefs(){if(!sb||!UID||PREFS)return;PREFS=1;try{const r=await sb.from('aviso_prefs').select('bora,treino,ranking,fotos').eq('user_id',UID).maybeSingle();if(r.data){S.avp=r.data;save()}}catch(e){}}
+ACT.avp=async k=>{const p=avp();p[k]=!p[k];S.avp=p;save();refresh();
+  try{const r=await sb.from('aviso_prefs').upsert({user_id:UID,...p,updated_at:new Date().toISOString()});if(r.error)throw r.error}catch(e){toast('Não deu para salvar agora. Tente de novo com internet.')}};
+function avisosCard(){const p=avp(),perm='Notification'in window?Notification.permission:'x',ok=S.pushOk&&perm==='granted';
+  const topo=ok?`<div class="ban ok">${ic('check','#D4FA85',24)}<div><b>Ligados neste celular</b><span>Os avisos chegam mesmo com o Ginga fechado.</span></div></div>`
+    :isIOS()&&!isStand()?`<div class="ban ice">${ic('phone','#8FD3FF',24)}<div><b>Instale o Ginga para receber</b><span>No iPhone, os avisos só chegam com o Ginga na tela inicial.</span></div></div><button class="btn" type="button" data-a="instalar">${ic('plussq','#121212',20)}Instalar o Ginga</button>`
+    :`<div class="ban ice">${ic('bell','#8FD3FF',24)}<div><b>Desligados neste celular</b><span>${perm==='denied'?'O celular está bloqueando os avisos do Ginga.':'Ligue para saber do Bora!, da liga e do seu treino.'}</span></div></div><button class="btn" type="button" data-a="${perm==='denied'?'nav:avisos':'aviso'}">${ic('bell','#121212',20)}${perm==='denied'?'Como destravar':'Ligar os avisos'}</button>`;
+  return`<section class="col16" id="avisos"><h2>Avisos no celular</h2>${topo}<div class="grp">${AVT.map(([k,icn,t,s2])=>`<button type="button" data-a="avp:${k}"><span class="lic">${ic(icn,'#A0A0A5',20)}</span><span style="flex:1"><b style="display:block">${t}</b><span class="sm mu">${s2}</span></span><span class="toggle ${p[k]?'on':''}"><i></i></span></button>`).join('')}</div><p class="xs mu">Nunca mandamos aviso entre 22h e 7h.</p></section>`}
+{const f=R.perfil;R.perfil=p=>{const h=f(p);if(typeof h!=='string')return h;const m='<section class="col16"><h2>Conta</h2>';return h.includes(m)?h.replace(m,avisosCard()+m).replace('<b style="display:block">Avisos</b>','<b style="display:block">Lembretes dentro do app</b>'):h}}
+{const f=ACT.nav;ACT.nav=k=>{if(k==='avisos')return go('avisos',{os:isIOS()?'ios':'and',why:'negado'});return f(k)}}
+
+/* instalar na tela inicial: Android com um toque, iPhone com o passo a passo */
+const SHAREIC='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#8FD3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3m0 0L8 7m4-4 4 4M7 10H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1"/></svg>';
+function sheetInstalar(auto){document.querySelectorAll('.instbg').forEach(x=>x.remove());const and=!isIOS(),um=and&&BIP;
+  if(and&&!BIP&&!auto)return go('tpl',{n:'Instalar-Android'});
+  const el=document.createElement('div');el.className='sheetbg instbg';
+  const corpo=um?`<button class="btn" type="button" data-i="1">${ic('plussq','#121212',20)}Instalar o Ginga</button><p class="xs mu" style="text-align:center">O celular pergunta se pode instalar. Toque em <b>Instalar</b>.</p>`
+    :iosInApp()?`<div class="card" style="gap:16px"><div class="step"><span class="nb">1</span><p class="sm">Este link abriu dentro de outro app. Toque em <b>•••</b> ou no ícone de <b>bússola</b> e escolha <b>Abrir no Safari</b>.</p></div><div class="step"><span class="nb">2</span><p class="sm">No Safari, toque aqui de novo em <b>Instalar o Ginga</b>.</p></div></div><button class="btn" type="button" data-c="1">${ic('copy','#121212',20)}Copiar o link do Ginga</button>`
+    :`<div class="card" style="gap:16px"><div class="step"><span class="nb">1</span><p class="sm">Toque em <b>Compartilhar</b> ${SHAREIC} na barra do Safari. Se não aparecer, toque em <b>•••</b> primeiro.</p></div><div class="step"><span class="nb">2</span><p class="sm">Role a lista e toque em <b>Adicionar à Tela de Início</b>.</p></div><div class="step"><span class="nb">3</span><p class="sm">Toque em <b>Adicionar</b>. Depois abra o Ginga <b>pelo ícone novo</b> e ligue os avisos.</p></div></div><div class="instseta">${ic('down','#8FD3FF',28)}</div>`;
+  el.innerHTML=`<div class="sheet" role="dialog" aria-label="Instalar o Ginga"><span class="grab"></span><div class="row g16"><img src="icon-192.png" alt="" class="instico"><div style="flex:1"><h2>Ginga na tela inicial</h2><p class="sm mu">Abre com um toque, como um app, e é o que libera os avisos de treino, Bora! e liga.</p></div></div>
+${corpo}<button class="link" type="button" data-x="1">${um||!iosInApp()?'Agora não':'Fechar'}</button></div>`;
+  el.addEventListener('click',async e=>{if(e.target===el||e.target.closest('[data-x]'))return el.remove();
+    if(e.target.closest('[data-c]')){try{await navigator.clipboard.writeText(location.origin+'/');toast('Link copiado. Cole no Safari.')}catch(x){toast(location.origin)}}
+    if(e.target.closest('[data-i]')&&BIP){const b=BIP;BIP=null;try{b.prompt();const c=await b.userChoice;if(c&&c.outcome==='accepted'){S.instOk=true;save();el.remove()}else toast('Tudo bem. Dá para instalar depois pelo Perfil.')}catch(x){el.remove();go('tpl',{n:'Instalar-Android'})}}});
+  document.body.append(el)}
+ACT.instalar=()=>sheetInstalar();
+function talvezInstalar(){if(!S.profile||!S.logged||isStand()||S.instOk||!isMob()||U.scr!=='home'||document.querySelector('.sheetbg'))return;
+  if(!isIOS()&&!BIP)return;if(Date.now()-(S.instAskAt||0)<3*864e5)return;S.instAskAt=Date.now();save();sheetInstalar(true)}
+{const f=R.home_after;R.home_after=p=>{f&&f(p);setTimeout(talvezInstalar,1600);irPendente()}}
+{const f=afterNotif;afterNotif=function(){if('Notification'in window&&Notification.permission==='granted')assinarPush(true);if(!isStand()&&isMob()&&(BIP||isIOS())){S.logged=true;save();root('tpl',{n:'Carregando'});setTimeout(()=>sheetInstalar(true),1800);return}return f.apply(this,arguments)}}
+
+/* tocar no aviso abre a tela certa */
+let IR=/^#(liga|mural)$/.test(location.hash)?location.hash:null;
+function irPara(h){if(!S.profile||PRE())return;try{history.replaceState(null,'',location.pathname)}catch(e){}root('liga',{tab:h==='#mural'?'mural':'rank'});loadLB()}
+function irPendente(){if(!IR)return;const h=IR;IR=null;setTimeout(()=>irPara(h),60)}
+if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',e=>{const u=e.data&&e.data.ginga==='ir'&&String(e.data.url||'');const m=u&&u.match(/#(liga|mural)$/);if(m)irPara('#'+m[1])});
+
+function bannerDemo(){const ex=[['Bora! 💪','Ana te mandou um Bora! Bora treinar?'],['Te passaram na liga','Rafa passou você. Faltam 21 XP para recuperar.'],['Foto nova no Mural 📸','Caio já treinou e postou foto. E você?'],['Seu treino de hoje te espera','Sua sequência de 4 dias está esperando. Bora?'],['Última chamada 🔥','Sua sequência de 4 dias acaba à meia-noite.']];
+  let i=0;const show=()=>{document.querySelectorAll('.pushdemo').forEach(x=>x.remove());if(i>=ex.length)return;const[t,b]=ex[i++];const el=document.createElement('div');el.className='pushdemo';
+    el.innerHTML=`<img src="icon-192.png" alt=""><div style="flex:1;min-width:0"><div class="row sb"><b>${t}</b><span>agora</span></div><p>${b}</p></div>`;el.addEventListener('click',()=>{el.remove();i=ex.length});document.body.append(el);setTimeout(show,3200)};show()}
 
 /* ================= início ================= */
 if(S.profile&&!S.start)S.start=tk();
